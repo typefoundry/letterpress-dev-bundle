@@ -1,0 +1,144 @@
+name: CI
+
+on:
+    push:
+    pull_request:
+
+defaults:
+    run:
+        working-directory: letterpress-dev-bundle
+
+jobs:
+    tests:
+        name: PHP ${{ matrix.php }}, Symfony ${{ matrix.symfony }}
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['8.2', '8.3', '8.4']
+                symfony: ['6.4.*', '7.4.*']
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  path: letterpress-dev-bundle
+
+            # letterpress: a path repository of composer.json (../letterpress) until it is on Packagist
+            - uses: actions/checkout@v7
+              with:
+                  repository: ${{ github.repository_owner }}/letterpress
+                  # Private repositories: a token that reads them; GITHUB_TOKEN sees this one only
+                  token: ${{ secrets.PACKAGES_TOKEN || github.token }}
+                  path: letterpress
+
+            # letterpress-preview: a path repository of composer.json (../letterpress-preview) until it is on Packagist
+            - uses: actions/checkout@v7
+              with:
+                  repository: ${{ github.repository_owner }}/letterpress-preview
+                  # Private repositories: a token that reads them; GITHUB_TOKEN sees this one only
+                  token: ${{ secrets.PACKAGES_TOKEN || github.token }}
+                  path: letterpress-preview
+
+            # letterpress-twig: a path repository of composer.json (../letterpress-twig) until it is on Packagist
+            - uses: actions/checkout@v7
+              with:
+                  repository: ${{ github.repository_owner }}/letterpress-twig
+                  # Private repositories: a token that reads them; GITHUB_TOKEN sees this one only
+                  token: ${{ secrets.PACKAGES_TOKEN || github.token }}
+                  path: letterpress-twig
+
+            # letterpress-bundle: a path repository of composer.json (../letterpress-bundle) until it is on Packagist
+            - uses: actions/checkout@v7
+              with:
+                  repository: ${{ github.repository_owner }}/letterpress-bundle
+                  # Private repositories: a token that reads them; GITHUB_TOKEN sees this one only
+                  token: ${{ secrets.PACKAGES_TOKEN || github.token }}
+                  path: letterpress-bundle
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  extensions: dom, libxml, mbstring, curl
+                  coverage: none
+
+            # Every symfony/* package of composer.json at the version of the matrix
+            - name: Pin Symfony ${{ matrix.symfony }}
+              run: |
+                  php -r '
+                      $file = "composer.json";
+                      $composer = json_decode(file_get_contents($file), true);
+                      foreach (["require", "require-dev"] as $section) {
+                          foreach ($composer[$section] ?? [] as $name => $constraint) {
+                              if (str_starts_with($name, "symfony/") && !str_contains($name, "-contracts")) {
+                                  $composer[$section][$name] = getenv("SYMFONY");
+                              }
+                          }
+                      }
+                      file_put_contents($file, json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                  '
+              env:
+                  SYMFONY: ${{ matrix.symfony }}
+
+            - uses: ramsey/composer-install@v3
+              with:
+                  working-directory: letterpress-dev-bundle
+                  dependency-versions: highest
+
+            - name: Tests
+              run: vendor/bin/phpunit --display-skipped --display-deprecations
+
+    static-analysis:
+        name: PHPStan and code style
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  path: letterpress-dev-bundle
+
+            # letterpress: a path repository of composer.json (../letterpress) until it is on Packagist
+            - uses: actions/checkout@v7
+              with:
+                  repository: ${{ github.repository_owner }}/letterpress
+                  # Private repositories: a token that reads them; GITHUB_TOKEN sees this one only
+                  token: ${{ secrets.PACKAGES_TOKEN || github.token }}
+                  path: letterpress
+
+            # letterpress-preview: a path repository of composer.json (../letterpress-preview) until it is on Packagist
+            - uses: actions/checkout@v7
+              with:
+                  repository: ${{ github.repository_owner }}/letterpress-preview
+                  # Private repositories: a token that reads them; GITHUB_TOKEN sees this one only
+                  token: ${{ secrets.PACKAGES_TOKEN || github.token }}
+                  path: letterpress-preview
+
+            # letterpress-twig: a path repository of composer.json (../letterpress-twig) until it is on Packagist
+            - uses: actions/checkout@v7
+              with:
+                  repository: ${{ github.repository_owner }}/letterpress-twig
+                  # Private repositories: a token that reads them; GITHUB_TOKEN sees this one only
+                  token: ${{ secrets.PACKAGES_TOKEN || github.token }}
+                  path: letterpress-twig
+
+            # letterpress-bundle: a path repository of composer.json (../letterpress-bundle) until it is on Packagist
+            - uses: actions/checkout@v7
+              with:
+                  repository: ${{ github.repository_owner }}/letterpress-bundle
+                  # Private repositories: a token that reads them; GITHUB_TOKEN sees this one only
+                  token: ${{ secrets.PACKAGES_TOKEN || github.token }}
+                  path: letterpress-bundle
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  extensions: dom, libxml, mbstring, curl
+                  coverage: none
+
+            - uses: ramsey/composer-install@v3
+              with:
+                  working-directory: letterpress-dev-bundle
+
+            # For PHP 8.2, the lowest of the package: phpVersion of phpstan.dist.neon
+            - name: PHPStan
+              run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+            - name: Code style
+              run: vendor/bin/php-cs-fixer fix --dry-run --diff

@@ -1,0 +1,101 @@
+{% extends '@WebProfiler/Profiler/layout.html.twig' %}
+
+{% block toolbar %}
+    {% set icon %}
+        {{ source('@LetterpressDev/Icon/letterpress.svg') }}
+        <span class="sf-toolbar-value">{{ collector.emails|length }}</span>
+    {% endset %}
+
+    {% set text %}
+        <div class="sf-toolbar-info-piece">
+            <b>Preview</b>
+            {% if collector.previewUrl %}
+                <span><a href="{{ collector.previewUrl }}">{{ collector.previewUrl }}</a></span>
+            {% else %}
+                <span class="sf-toolbar-status sf-toolbar-status-yellow">routes not imported</span>
+            {% endif %}
+        </div>
+        {% for email in collector.emails %}
+            <div class="sf-toolbar-info-piece">
+                <b>{{ email.name }}</b>
+                {% if email.hasPreview %}
+                    <span>{% if email.url %}<a href="{{ email.url }}">open</a>{% else %}&mdash;{% endif %}</span>
+                {% else %}
+                    <span class="sf-toolbar-status sf-toolbar-status-yellow">no previewProps()</span>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="sf-toolbar-info-piece">
+                <b>E-mails</b>
+                <span>no classes with #[AsEmail]</span>
+            </div>
+        {% endfor %}
+    {% endset %}
+
+    {# As toolbar_item.html.twig, but the icon leads to the preview itself, not to the panel of the profiler #}
+    <div class="sf-toolbar-block sf-toolbar-block-{{ name }} sf-toolbar-status-{{ collector.withoutPreviewCount > 0 or not collector.previewUrl ? 'yellow' : 'normal' }}">
+        <a href="{{ collector.previewUrl ?: url('_profiler', {token: token, panel: name}) }}">
+            <div class="sf-toolbar-icon">{{ icon }}</div>
+        </a>
+        <div class="sf-toolbar-info">{{ text }}</div>
+    </div>
+{% endblock %}
+
+{% block menu %}
+    <span class="label{{ collector.emails is empty ? ' disabled' }}">
+        <span class="icon">{{ source('@LetterpressDev/Icon/letterpress.svg') }}</span>
+        <strong>E-mails</strong>
+        <span class="count"><span>{{ collector.emails|length }}</span></span>
+    </span>
+{% endblock %}
+
+{% block panel %}
+    <h2>E-mails</h2>
+
+    {% if collector.previewUrl %}
+        <p><a class="btn btn-sm" href="{{ collector.previewUrl }}">Open the preview</a></p>
+    {% else %}
+        <div class="empty">
+            <p>The preview is not available: import its routes in the dev environment.</p>
+            <pre>
+# config/routes/letterpress_dev.yaml
+when@dev:
+    _email_preview:
+        resource: '@LetterpressDevBundle/config/routes/preview.php'
+        prefix: /_email</pre>
+        </div>
+    {% endif %}
+
+    {% if collector.emails is empty %}
+        <div class="empty">
+            <p>No classes with <code>#[AsEmail]</code>: put them into a directory with <code>autoconfigure: true</code> or list them in <code>letterpress_dev.emails</code>.</p>
+        </div>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>E-mail</th>
+                    <th>Class</th>
+                    <th>Preview data</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for email in collector.emails %}
+                    <tr>
+                        <td>
+                            {% if email.url %}<a href="{{ email.url }}">{{ email.name }}</a>{% else %}{{ email.name }}{% endif %}
+                        </td>
+                        <td><code>{{ email.class }}</code></td>
+                        <td>
+                            {% if email.hasPreview %}
+                                <span class="badge badge-success">previewProps()</span>
+                            {% else %}
+                                <span class="badge badge-warning">no previewProps()</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

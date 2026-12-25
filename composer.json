@@ -1,0 +1,99 @@
+{
+    "name": "typefoundry/letterpress-dev-bundle",
+    "description": "The development tools of Letterpress for Symfony: a preview of the e-mails, a profiler panel, the commands to export, lint and describe them for the IDE",
+    "type": "symfony-bundle",
+    "keywords": [
+        "dev",
+        "symfony",
+        "symfony-bundle",
+        "email",
+        "preview",
+        "profiler"
+    ],
+    "license": "MIT",
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.2",
+        "symfony/config": "^6.4 || ^7.0",
+        "symfony/console": "^6.4 || ^7.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0",
+        "symfony/http-foundation": "^6.4 || ^7.0",
+        "symfony/http-kernel": "^6.4 || ^7.0",
+        "symfony/routing": "^6.4 || ^7.0",
+        "symfony/twig-bundle": "^6.4 || ^7.0",
+        "typefoundry/letterpress": "^1.0",
+        "typefoundry/letterpress-bundle": "^1.0",
+        "typefoundry/letterpress-preview": "^1.0",
+        "typefoundry/letterpress-twig": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^11.5 || ^12.1",
+        "symfony/mailer": "^6.4 || ^7.0",
+        "symfony/twig-bridge": "^6.4 || ^7.0"
+    },
+    "suggest": {
+        "symfony/mailer": "A test send from the preview",
+        "symfony/translation": "The language switch of the preview: the e-mails in each of framework.enabled_locales",
+        "symfony/web-profiler-bundle": "The panel of the e-mails on the web debug toolbar"
+    },
+    "autoload": {
+        "psr-4": {
+            "Typefoundry\\LetterpressDevBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Typefoundry\\LetterpressDevBundle\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@phpstan",
+            "@test"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../letterpress",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../letterpress-preview",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../letterpress-twig",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../letterpress-bundle",
+            "options": {
+                "symlink": true
+            }
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+# The preview of the e-mails: /_email
+when@dev:
+    _email_preview:
+        resource: '@LetterpressDevBundle/config/routes/preview.php'
+        prefix: /_email
