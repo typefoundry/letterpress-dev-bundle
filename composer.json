@@ -11,7 +11,6 @@
         "profiler"
     ],
     "license": "MIT",
-    "version": "1.0.0",
     "require": {
         "php": "^8.2",
         "symfony/config": "^6.4 || ^7.0",
@@ -71,28 +70,40 @@
             "type": "path",
             "url": "../letterpress",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "typefoundry/letterpress": "1.0.0"
+                }
             }
         },
         {
             "type": "path",
             "url": "../letterpress-preview",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "typefoundry/letterpress-preview": "1.0.0"
+                }
             }
         },
         {
             "type": "path",
             "url": "../letterpress-twig",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "typefoundry/letterpress-twig": "1.0.0"
+                }
             }
         },
         {
             "type": "path",
             "url": "../letterpress-bundle",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "typefoundry/letterpress-bundle": "1.0.0"
+                }
             }
         }
     ]

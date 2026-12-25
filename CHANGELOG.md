@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 1.0.0
 
 -   The package: the preview, the profiler panel and the commands, before in `typefoundry/letterpress-bundle`. Its changelog
     has their history and the steps to upgrade
