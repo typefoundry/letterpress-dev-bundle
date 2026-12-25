@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.1.0
+
+-   The tags of the template and the elements of the e-mail show each other in the preview
+
 ## 1.0.0
 
 -   The package: the preview, the profiler panel and the commands, before in `typefoundry/letterpress-bundle`. Its changelog

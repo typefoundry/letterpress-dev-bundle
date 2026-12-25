@@ -5,7 +5,7 @@ namespace Typefoundry\LetterpressDevBundle\Infrastructure\Preview;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Typefoundry\Letterpress\Email\EmailMetadata;
 use Typefoundry\Letterpress\Email\EmailPreview;
-use Typefoundry\Letterpress\Preview\PreviewEngine;
+use Typefoundry\Letterpress\Preview\TagTracingEngine;
 use Typefoundry\Letterpress\RenderedEmail;
 use Typefoundry\Letterpress\Theme\Themes;
 use Typefoundry\Letterpress\Twig\EmailComponentExtension;
@@ -16,7 +16,7 @@ use Typefoundry\Letterpress\Twig\TemplateEmailFinder;
  * The e-mails of a Symfony application for the preview: the classes with #[AsEmail], then the templates alone, found by
  * their syntax; built by the renderer of LetterpressBundle.
  */
-final readonly class TwigPreviewEngine implements PreviewEngine
+final readonly class TwigPreviewEngine implements TagTracingEngine
 {
     /**
      * @param list<class-string>       $emails     the classes with #[AsEmail], collected by EmailListPass
@@ -86,6 +86,11 @@ final readonly class TwigPreviewEngine implements PreviewEngine
     public function render(object $email, ?string $theme = null): RenderedEmail
     {
         return $this->renderer->renderHtmlAndText($email, theme: $theme);
+    }
+
+    public function renderTraced(object $email, ?string $theme = null): RenderedEmail
+    {
+        return $this->renderer->getTwig()->getExtension(EmailComponentExtension::class)->getTagTrace()->during(fn (): RenderedEmail => $this->render($email, $theme));
     }
 
     public function themes(): Themes

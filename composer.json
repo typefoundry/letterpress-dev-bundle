@@ -20,10 +20,10 @@
         "symfony/http-kernel": "^6.4 || ^7.0",
         "symfony/routing": "^6.4 || ^7.0",
         "symfony/twig-bundle": "^6.4 || ^7.0",
-        "typefoundry/letterpress": "^1.0",
+        "typefoundry/letterpress": "^1.1",
         "typefoundry/letterpress-bundle": "^1.0",
-        "typefoundry/letterpress-preview": "^1.0",
-        "typefoundry/letterpress-twig": "^1.0"
+        "typefoundry/letterpress-preview": "^1.1",
+        "typefoundry/letterpress-twig": "^1.1"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.75",
@@ -72,7 +72,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "typefoundry/letterpress": "1.0.0"
+                    "typefoundry/letterpress": "1.1.0"
                 }
             }
         },
@@ -82,7 +82,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "typefoundry/letterpress-preview": "1.0.0"
+                    "typefoundry/letterpress-preview": "1.1.0"
                 }
             }
         },
@@ -92,7 +92,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "typefoundry/letterpress-twig": "1.0.0"
+                    "typefoundry/letterpress-twig": "1.1.0"
                 }
             }
         },
