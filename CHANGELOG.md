@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.2.0
+
+-   Symfony 8
+
 ## 1.1.0
 
 -   The tags of the template and the elements of the e-mail show each other in the preview

@@ -16,7 +16,11 @@ jobs:
             fail-fast: false
             matrix:
                 php: ['8.2', '8.3', '8.4']
-                symfony: ['6.4.*', '7.4.*']
+                symfony: ['6.4.*', '7.4.*', '8.*']
+                # Symfony 8 needs PHP 8.4
+                exclude:
+                    - { php: '8.2', symfony: '8.*' }
+                    - { php: '8.3', symfony: '8.*' }
         steps:
             - uses: actions/checkout@v7
               with:
@@ -72,6 +76,10 @@ jobs:
                                   $composer[$section][$name] = getenv("SYMFONY");
                               }
                           }
+                      }
+                      // The lowest PHP of the package, config.platform: too old for Symfony 8
+                      if (str_starts_with(getenv("SYMFONY"), "8")) {
+                          unset($composer["config"]["platform"]);
                       }
                       file_put_contents($file, json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
                   '
