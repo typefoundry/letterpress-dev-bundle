@@ -1,8 +1,0 @@
-# The tools to make the e-mails: all options with defaults — `bin/console config:dump-reference letterpress_dev`
-when@dev:
-    letterpress_dev:
-        # The languages of the switch of the preview; empty: framework.enabled_locales
-        # locales: [en, fr]
-
-        # The mail clients of the Inbox view, in this order
-        # inbox_clients: [gmail_web, outlook_web, gmail_app, ios_mail]

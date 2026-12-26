@@ -17,8 +17,8 @@ composer require --dev typefoundry/letterpress-dev-bundle
 
 The documentation: [letterpress-twig-docs](https://typefoundry.github.io/letterpress-twig-docs/).
 
-Without Flex, enable the bundle for `dev` and `test` and import the routes: see
-[The Dev Bundle](https://typefoundry.github.io/letterpress-twig-docs/#the-dev-bundle). Do not enable it in production: `/_email` has no access
+Flex enables the bundle for `dev` and `test`; without Flex, do it in `config/bundles.php`. Then import the routes of the
+preview, one short file: see [The Dev Bundle](https://typefoundry.github.io/letterpress-twig-docs/#the-dev-bundle). Do not enable it in production: `/_email` has no access
 control and sends test emails.
 
 The page of the preview is in [letterpress-preview](https://github.com/typefoundry/letterpress-preview), the same for Laravel; Composer installs it.
