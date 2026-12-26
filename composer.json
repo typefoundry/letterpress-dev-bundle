@@ -72,7 +72,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "typefoundry/letterpress": "1.2.2"
+                    "typefoundry/letterpress": "1.2.3"
                 }
             }
         },
@@ -92,7 +92,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "typefoundry/letterpress-twig": "1.2.2"
+                    "typefoundry/letterpress-twig": "1.2.3"
                 }
             }
         },
