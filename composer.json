@@ -48,6 +48,13 @@
             "Typefoundry\\LetterpressDevBundle\\Tests\\": "tests/"
         }
     },
+    "extra": {
+        "ai-mate": {
+            "skills": [
+                "skills"
+            ]
+        }
+    },
     "config": {
         "sort-packages": true,
         "platform": {
