@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 1.3.0
 
 -   A skill for the coding agents, `letterpress-emails`: Symfony AI Mate installs it
 

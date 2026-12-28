@@ -15,7 +15,7 @@ composer require --dev typefoundry/letterpress-dev-bundle
 - A panel of the emails in the Symfony profiler.
 - `letterpress:export`, `letterpress:lint`, `letterpress:web-types`.
 - A skill for the coding agents (Claude Code, Codex, Cursor…): [Symfony AI Mate](https://github.com/symfony/ai-mate)
-  installs it with `vendor/bin/mate discover`.
+  installs it with `vendor/bin/mate discover`. Without Mate: `npx skills add typefoundry/letterpress-dev-bundle`.
 
 The documentation: [letterpress-twig-docs](https://typefoundry.github.io/letterpress-twig-docs/).
 
